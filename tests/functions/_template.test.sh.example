@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Template — copie pra <nome>.test.sh e adapte
+set -uo pipefail
+source "$(dirname "$0")/_helpers.sh"
+
+FN=/NOME-DA-FUNCTION
+
+echo "[1] sem auth → 401"
+r=$(http_no_auth POST $FN '{}')
+assert_status 401 "$(status_of "$r")" || exit 1
+
+echo "[2] payload inválido → 400"
+r=$(http POST $FN '{}')
+s=$(status_of "$r")
+[[ "$s" == "400" || "$s" == "422" ]] || { echo "FAIL: esperado 400/422, veio $s"; exit 1; }
+
+echo "[3] happy path → 200"
+r=$(http POST $FN '{"campo_obrigatorio":"valor"}')
+assert_status 200 "$(status_of "$r")" || exit 1
+
+echo "OK"

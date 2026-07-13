@@ -1,0 +1,82 @@
+project_id = "YOUR_PROJECT_REF"
+
+[functions.uazapi-send]
+verify_jwt = true
+
+[functions.uazapi-webhook]
+verify_jwt = false
+
+[functions.uazapi-webhook-replay]
+verify_jwt = false
+
+[functions.campaigns-process]
+verify_jwt = false
+
+[functions.boosts-process]
+verify_jwt = false
+
+[functions.export-org-data-worker]
+verify_jwt = false
+
+[functions.asaas-webhook]
+verify_jwt = false
+
+[functions.asaas-sync]
+verify_jwt = false
+
+[functions.asaas-subaccount-create]
+verify_jwt = false
+
+[functions.asaas-subaccount-webhook]
+verify_jwt = false
+
+[functions.asaas-kyc-status]
+verify_jwt = true
+
+[functions.asaas-kyc-upload]
+verify_jwt = true
+
+[functions.asaas-plan-change]
+verify_jwt = true
+
+[functions.reseller-signup]
+verify_jwt = false
+
+[functions.email-smoketest]
+verify_jwt = false
+
+[functions.resend-webhook]
+verify_jwt = false
+
+[functions.admin-resellers-list]
+verify_jwt = true
+
+[functions.admin-reseller-detail]
+verify_jwt = true
+
+[functions.admin-reseller-action]
+verify_jwt = true
+
+[functions.admin-reseller-bulk-action]
+verify_jwt = true
+
+[functions.admin-reseller-create]
+verify_jwt = true
+
+[functions.admin-super-admin-create]
+verify_jwt = true
+
+[functions.whatsapp-cloud-webhook]
+verify_jwt = false
+
+[functions.whatsapp-cloud-connect-manual]
+verify_jwt = true
+
+[functions.instagram-webhook]
+verify_jwt = false
+
+[functions.gupshup-template-send]
+verify_jwt = true
+
+[functions.gupshup-webhook]
+verify_jwt = false

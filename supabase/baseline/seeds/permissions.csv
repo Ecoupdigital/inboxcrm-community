@@ -1,0 +1,38 @@
+id,name,display_name,description,category,created_at
+7aef9c4b-2920-470c-b051-17291a94540e,campaigns.create,Criar Campanhas,Pode criar novas campanhas de marketing,campaigns,2025-09-29 20:55:39.407753-03
+88831f00-ee70-4394-88f4-f9675e82f442,campaigns.delete,Excluir Campanhas,Pode excluir campanhas permanentemente,campaigns,2025-09-29 20:55:39.407753-03
+a4484be7-6255-4e8f-9b68-eaa8a4cd7659,campaigns.edit,Editar Campanhas,Pode editar campanhas existentes,campaigns,2025-09-29 20:55:39.407753-03
+121f8e10-0a26-4669-97ec-1dba47cb05d1,campaigns.pause,Pausar Campanhas,Pode pausar campanhas em execução,campaigns,2025-09-29 20:55:39.407753-03
+5a9bcdb6-511a-45c0-80c5-bbc43f8d2f6b,campaigns.resume,Retomar Campanhas,Pode retomar campanhas pausadas,campaigns,2025-09-29 20:55:39.407753-03
+813ca7d1-08bd-4ce2-a567-9108c3523e28,campaigns.send,Enviar Campanhas,Pode iniciar e enviar campanhas,campaigns,2025-09-29 20:55:39.407753-03
+18d221c8-99e2-4158-a889-a575f217f7ed,campaigns.stats,Ver Estatísticas,Pode visualizar estatísticas de campanhas,campaigns,2025-09-29 20:55:39.407753-03
+72ab2213-8021-4367-bf99-bb08b219a2e1,campaigns.view,Visualizar Campanhas,Pode visualizar campanhas de marketing,campaigns,2025-09-29 20:55:39.407753-03
+0d066ede-3346-40c7-87b4-fe2538ce1156,channels.create,Criar Canais,Pode adicionar novos canais,channels,2025-09-17 22:12:31.706283-03
+2bbf2a9a-8d85-4880-908f-237229220b64,channels.delete,Excluir Canais,Pode excluir canais,channels,2025-09-17 22:12:31.706283-03
+71bdfb6c-d828-4d97-8cb2-5917481cd760,channels.edit,Editar Canais,Pode editar configurações dos canais,channels,2025-09-17 22:12:31.706283-03
+71e52e35-33d3-41d6-a566-519d2c6bb993,channels.view,Visualizar Canais,Pode visualizar canais de comunicação,channels,2025-09-17 22:12:31.706283-03
+ef7138e8-8d3b-4a0f-8297-3d3fb5eeaa30,contacts.create,Criar Contatos,Pode adicionar novos contatos,contacts,2025-09-17 22:12:31.706283-03
+81297e01-511d-440a-9110-d0a319c8a81e,contacts.delete,Excluir Contatos,Pode excluir contatos permanentemente,contacts,2025-09-17 22:12:31.706283-03
+33267bdc-e968-438e-bc57-91eb1d838292,contacts.edit,Editar Contatos,Pode editar informações de contatos existentes,contacts,2025-09-17 22:12:31.706283-03
+a39ec523-a46b-406a-855d-8792f2262bee,contacts.view,Visualizar Contatos,Pode visualizar lista de contatos,contacts,2025-09-17 22:12:31.706283-03
+33ef4618-1c60-40b2-8fd4-af9e4314a1f1,conversations.assign,Atribuir Conversas,Pode atribuir conversas para si ou outros usuários,conversations,2025-09-17 22:12:31.706283-03
+155cf9e5-4ec0-48f2-9990-1e8bca798187,conversations.create,Criar Conversas,Pode iniciar novas conversas com contatos,conversations,2025-09-17 22:12:31.706283-03
+caa60df7-05f4-4a6b-a8f5-bf36091b3c06,conversations.delete,Excluir Conversas,Pode excluir conversas permanentemente,conversations,2025-09-17 22:12:31.706283-03
+c5f00f8c-75d4-4c12-a8a6-25b85b7259bd,conversations.edit,Editar Conversas,Pode editar status e informações das conversas,conversations,2025-09-17 22:12:31.706283-03
+b45db800-500f-45cf-8c68-b2edd8553d0e,conversations.view,Visualizar Conversas,Pode visualizar conversas da organização,conversations,2025-09-17 22:12:31.706283-03
+885c9a90-12c8-41d6-8740-9531a9b0d7fc,dashboard.view,Visualizar Dashboard,Pode acessar e visualizar métricas do dashboard,dashboard,2025-09-17 22:12:31.706283-03
+14d1993b-021e-410e-8fdb-bb4cbd9e3782,deals.create,Criar Deals,Pode criar novos deals,deals,2025-09-17 22:12:31.706283-03
+ea7324ef-6529-465c-b015-cf16f1974a9b,deals.delete,Excluir Deals,Pode excluir deals permanentemente,deals,2025-09-17 22:12:31.706283-03
+dc00cd9b-08d7-47cb-9dc3-1581fe58b08d,deals.edit,Editar Deals,Pode editar informações dos deals,deals,2025-09-17 22:12:31.706283-03
+c8f7553b-e737-415a-b309-aff02bc3fcda,deals.move,Mover Deals,Pode mover deals entre estágios,deals,2025-09-17 22:12:31.706283-03
+fb5e5e21-496e-40c1-8a02-0a1409d979fa,deals.view,Visualizar Deals,Pode visualizar deals no pipeline,deals,2025-09-17 22:12:31.706283-03
+28cd1927-ebc7-4f4c-a68f-68912913c718,pipelines.create,Criar Pipelines,Pode criar novos pipelines,pipelines,2025-09-17 22:12:31.706283-03
+4d4b4a4f-dea3-4c35-8253-99f7625f8030,pipelines.delete,Excluir Pipelines,Pode excluir pipelines,pipelines,2025-09-17 22:12:31.706283-03
+5b09d765-aa10-4270-9bdb-c24219b56478,pipelines.edit,Editar Pipelines,Pode editar pipelines e estágios,pipelines,2025-09-17 22:12:31.706283-03
+c4ac8e10-5156-41b6-bc4e-b1c3acf2a845,pipelines.rules,Gerenciar Regras,Pode criar e editar regras de automação,pipelines,2025-09-17 22:12:31.706283-03
+934de93f-4b8b-411d-9fcd-b337f3bbaf54,pipelines.view,Visualizar Pipelines,Pode visualizar pipelines de vendas,pipelines,2025-09-17 22:12:31.706283-03
+5a095944-b5a4-418d-a964-b7303cc0664f,settings.billing,Gerenciar Cobrança,Pode acessar configurações de cobrança,settings,2025-09-17 22:12:31.706283-03
+75c35aab-9eea-4e71-a0f7-569fe3178e8a,settings.organization,Configurações da Organização,Pode editar configurações organizacionais,settings,2025-09-17 22:12:31.706283-03
+aed5b368-ef72-4bad-a0bd-4fab7a34997a,settings.pipelines,Configurar Pipelines,Permite configurar pipelines e regras de automação,settings,2025-09-17 23:41:03.436007-03
+9f140478-fa96-4e72-9708-db8e0758089a,settings.users,Gerenciar Usuários,Pode gerenciar usuários e permissões,settings,2025-09-17 22:12:31.706283-03
+13a6c348-c7c5-4165-be97-632df0b7fdc7,settings.view,Visualizar Configurações,Pode acessar área de configurações,settings,2025-09-17 22:12:31.706283-03

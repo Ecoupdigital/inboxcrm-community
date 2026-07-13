@@ -1,0 +1,5 @@
+id,name,display_name,description,is_system,created_at,updated_at,org_id
+4ea525c0-9f67-4dd3-b48a-fbdd1ac9bbf1,administrator,Administrador,"Acesso completo ao sistema, exceto cobrança",t,2025-09-17 22:12:31.706283-03,2026-06-02 17:11:35.892575-03,
+843faa99-d801-423a-a684-ac3ca3dde2ae,agent_basic,Agente Básico,Acesso apenas a conversas atribuídas,t,2025-09-17 22:12:31.706283-03,2026-06-02 17:11:35.892575-03,
+2998360c-aa4f-41cf-b6bd-0d2599afb2c6,agent_full,Agente Completo,"Acesso a conversas, deals, contatos e dashboard",t,2025-09-17 22:12:31.706283-03,2026-06-02 17:11:35.892575-03,
+b6d4458e-2160-4f92-bb89-f940f703b540,viewer,Visualizador,Apenas visualização de dados,t,2025-09-17 22:12:31.706283-03,2026-06-02 17:11:35.892575-03,

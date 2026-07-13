@@ -1,0 +1,29 @@
+# Build e serve do frontend (SPA Vite) para deploy de instância (Coolify etc.)
+# As VITE_* chegam como build args (Coolify: env vars com "Build Variable" ligado).
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+ARG VITE_SUPABASE_PUBLISHABLE_KEY
+ARG VITE_SUPABASE_PROJECT_ID
+ARG VITE_META_APP_ID
+ARG VITE_META_REDIRECT_URI
+ARG VITE_META_WHATSAPP_CONFIG_ID
+ARG VITE_META_WA_APP_ID
+ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL \
+    VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY \
+    VITE_SUPABASE_PUBLISHABLE_KEY=$VITE_SUPABASE_PUBLISHABLE_KEY \
+    VITE_SUPABASE_PROJECT_ID=$VITE_SUPABASE_PROJECT_ID \
+    VITE_META_APP_ID=$VITE_META_APP_ID \
+    VITE_META_REDIRECT_URI=$VITE_META_REDIRECT_URI \
+    VITE_META_WHATSAPP_CONFIG_ID=$VITE_META_WHATSAPP_CONFIG_ID \
+    VITE_META_WA_APP_ID=$VITE_META_WA_APP_ID
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80

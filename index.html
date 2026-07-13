@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InboxCRM — Chat, CRM e Automacoes em um lugar so</title>
+    <meta name="description" content="Unifique WhatsApp, Instagram e vendas. CRM, inbox, automacoes de IA e campanhas em massa em uma plataforma." />
+
+    <meta property="og:title" content="InboxCRM — Chat, CRM e Automacoes" />
+    <meta property="og:description" content="Unifique WhatsApp, Instagram e vendas. CRM, inbox, automacoes de IA e campanhas em massa em uma plataforma." />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="InboxCRM" />
+    <meta name="twitter:description" content="Unifique WhatsApp, Instagram e vendas em uma plataforma." />
+
+    <!-- InboxCRM brand: dark como default absoluto. Light e opt-in explicito. -->
+    <script>
+      try {
+        const theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'light') {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+        document.documentElement.style.backgroundColor = 'hsl(230 40% 4%)';
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.backgroundColor = 'hsl(230 40% 4%)';
+      }
+    </script>
+    <style>
+      html { background-color: hsl(230 40% 4%); }
+      html.light { background-color: #ffffff; }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+-- ============================================================================
+-- 05-gucs.sql.template — Fase 91 Plano 03 (Standalone Install)
+-- ============================================================================
+-- Config runtime exigida pelos triggers/functions que invocam edge functions
+-- via net.http_post a partir do banco. SEM ISSO, AUTOMACOES FALHAM EM
+-- SILENCIO (a function le a credencial, recebe NULL/vazio, faz
+-- RAISE WARNING e RETURN — nenhum erro visivel na UI, nenhum email, nada).
+--
+-- Extensao .template DE PROPOSITO: nunca aplicavel sem editar os
+-- placeholders __PROJECT_REF__ / __SERVICE_ROLE_KEY__ / __ANON_KEY__ /
+-- __CRON_SECRET__. Preencher UMA VEZ por instancia (SQL editor do dashboard
+-- Supabase ou psql com a connection string da instancia). NUNCA commitar
+-- este arquivo com valores reais preenchidos.
+--
+-- Investigacao completa (3 mecanismos de credencial coexistindo, achados
+-- reais no prod da EcoUp) em docs/standalone/CRON_JOBS.md, seção
+-- "Achado crítico". Resumo:
+--   A. Tabela app_config_internal   -> CRÍTICO  (automações disparadas por
+--      evento: new_message/new_contact/deal_created/deal_stage_change/
+--      tag_added/webhook/manual, + resume/retry de execuções, + webhooks
+--      de saída, + campanhas agendadas)
+--   B. Supabase Vault (cron_secret, project_url) -> necessário pros 9 jobs
+--      HTTP do 04-cron-jobs.sql (chat-cleanup, export-worker, campaigns-*,
+--      boosts-process, retry-media-download, wacl-*)
+--   C. GUC de database app.supabase_url / app.service_role_key -> só a
+--      feature de mensagens agendadas (scheduled_send), hoje OFF por
+--      padrão em toda org — opcional, mas preencher pra não herdar o
+--      dormant bug confirmado no prod da EcoUp (job ativo, sempre falha
+--      calado).
+--   D. GUC app.settings.* (com ".settings.") -> CÓDIGO MORTO hoje (nenhum
+--      trigger ativo chama as functions que leem isso). Não precisa
+--      preencher. Mantido comentado abaixo só por completude/troubleshooting.
+-- ============================================================================
+
+
+-- ============================================================================
+-- SEÇÃO A (OBRIGATÓRIA) — app_config_internal
+-- ============================================================================
+-- Lida por: call_automation_executor_simple(), dispatch_org_webhooks_http(),
+-- resume_paused_executions(), retry_stuck_executions(),
+-- dispatch_due_scheduled_campaigns(). Tabela RLS-protegida sem policies —
+-- só SECURITY DEFINER functions leem; INSERT precisa ser feito como
+-- postgres/service_role via SQL editor ou psql, nunca pelo client da app.
+--
+-- supabase_url: URL do PROJETO Supabase desta instância (https://<ref>.supabase.co).
+-- service_role_key: a service_role key deste projeto (Dashboard > Settings > API).
+--   NUNCA reusar a service_role key de outro projeto/instância.
+
+INSERT INTO public.app_config_internal (key, value) VALUES
+  ('supabase_url', 'https://__PROJECT_REF__.supabase.co')
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
+
+INSERT INTO public.app_config_internal (key, value) VALUES
+  ('service_role_key', '__SERVICE_ROLE_KEY__')
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
+
+-- Após rotacionar a service_role key (Supabase Dashboard > Settings > API >
+-- rotate), atualizar aqui também:
+--   UPDATE public.app_config_internal SET value = 'nova-key' WHERE key = 'service_role_key';
+
+
+-- ============================================================================
+-- SEÇÃO B (OBRIGATÓRIA para os 9 jobs HTTP do 04-cron-jobs.sql) — Vault
+-- ============================================================================
+-- cron_secret: mesmo valor usado como secret `CRON_SECRET` das edge functions
+-- (`supabase secrets set CRON_SECRET=...`) — as functions validam via
+-- verifyJWTOrCron (_shared/auth.ts) comparando o header x-cron-secret com
+-- esse valor. Gerar um valor novo por instância: `openssl rand -hex 32`.
+--
+-- project_url: usado só pelos 3 jobs wacl-* (WhatsApp Cloud API). Se a
+-- instância não for usar Cloud API, pode pular — os jobs ficam ativos mas
+-- inertes (mesmo estado hoje no prod da EcoUp, ver CRON_JOBS.md).
+
+SELECT vault.create_secret('__CRON_SECRET__', 'cron_secret');
+
+-- Opcional (só se for usar WhatsApp Cloud API / wacl-*):
+-- SELECT vault.create_secret('https://__PROJECT_REF__.supabase.co', 'project_url');
+
+-- Para atualizar um secret já existente no vault (create_secret falha se o
+-- nome já existe):
+--   SELECT vault.update_secret(id, '<novo-valor>') FROM vault.secrets WHERE name = 'cron_secret';
+
+
+-- ============================================================================
+-- SEÇÃO C (OPCIONAL — só se for usar mensagens agendadas / scheduled_send)
+-- ============================================================================
+-- Lida por trigger_scheduled_messages() (cron process-scheduled-messages,
+-- 1x/min). Convenção de nome DIFERENTE da Seção A (sem ".settings.",
+-- ATENÇÃO ao digitar): app.supabase_url / app.service_role_key.
+--
+-- Requer reconexão para novas sessões enxergarem o valor (pooler recicla
+-- sozinho em minutos; conexão direta pode precisar de reconnect manual).
+
+ALTER DATABASE postgres SET app.supabase_url = 'https://__PROJECT_REF__.supabase.co';
+ALTER DATABASE postgres SET app.service_role_key = '__SERVICE_ROLE_KEY__';
+
+
+-- ============================================================================
+-- SEÇÃO D (NÃO NECESSÁRIA — código morto, mantida só por completude)
+-- ============================================================================
+-- app.settings.supabase_url / app.settings.supabase_anon_key /
+-- app.settings.service_role_key: lidas por call_automation_executor()
+-- (SEM "_simple", órfã — trigger_automation atual não a chama mais),
+-- automation_direct_execution (idem, substituída) e
+-- process_automation_queue_via_http (job nunca foi de fato agendado —
+-- cron.schedule está comentado na migration de origem). Nenhum caminho
+-- ativo do produto depende disso hoje. Descomentar só se for depurar/
+-- reativar algum desses caminhos legados manualmente.
+--
+-- ALTER DATABASE postgres SET app.settings.supabase_url = 'https://__PROJECT_REF__.supabase.co';
+-- ALTER DATABASE postgres SET app.settings.supabase_anon_key = '__ANON_KEY__';
+-- ALTER DATABASE postgres SET app.settings.service_role_key = '__SERVICE_ROLE_KEY__';
+
+
+-- ============================================================================
+-- Verificação pós-preenchimento: rodar scripts/standalone/verify-instance.sql
+-- (checa Seção A não-nula + presença do secret cron_secret; nunca imprime
+-- os valores, só PASS/FAIL).
+-- ============================================================================

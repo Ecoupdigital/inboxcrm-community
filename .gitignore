@@ -1,0 +1,93 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Claude Code configuration (contains sensitive credentials)
+../.claude/mcp.json
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary SQL scripts and debug files (use scripts/debug-sql/ instead)
+/*.sql
+/debug-*.sql
+/fix-*.sql
+/test-*.sql
+/VERIFY*.sql
+/DEBUG*.sql
+/AUTOMATION*.sql
+
+# Temporary shell scripts in root (use scripts/ instead)
+/apply-*.sh
+/deploy-*.sh
+/test-*.sh
+
+# Lock files for other package managers (we use npm)
+bun.lockb
+yarn.lock
+pnpm-lock.yaml
+
+# Temporary folders
+/migrations/
+/mcp-playwright-cdp/
+
+# Environment files (credentials)
+.env
+.env.e2e
+.env.local
+.env.vercel
+.env.production
+.env.*.local
+/tests/.env*
+!/tests/.env.example
+
+# Secrets de Edge Functions preenchidos (ver supabase/secrets.example)
+supabase/secrets.env
+
+# Debug scripts output
+scripts/debug-sql/*.log
+
+# Playwright MCP cache
+/.playwright-mcp/
+/.playwright/
+
+# UP internal debug state
+/.plano/debug/
+
+# DCRV test artifacts (heavy assets not worth committing)
+/.plano/teste/data/
+/.plano/teste/screenshots/
+/.plano/teste/raw-results.json
+/.plano/teste/*.mjs
+
+# Supabase CLI temp
+/supabase/.temp/
+
+# Root-level test screenshots (use .plano/teste/screenshots/)
+/test-*.png
+
+# Root-level snapshot notes (use .plano/codebase/)
+/*-snap.md
+/*-snapshot.md
+/CORRECAO_*.md
+/RELATORIO_*.md
+mcp.json
+.vercel
