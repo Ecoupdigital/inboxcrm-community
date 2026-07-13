@@ -68,10 +68,22 @@ npx supabase link --project-ref SEU_PROJECT_REF
 
 ### 3. Edge Functions
 
+Cada pasta em `supabase/functions/` (exceto `_shared/`) é uma function. Deploy de todas:
+
 ```bash
-npx supabase functions deploy
-# ou faça deploy função a função — lista em docs/
+export SUPABASE_ACCESS_TOKEN=sbp_...   # https://supabase.com/dashboard/account/tokens
+npx supabase link --project-ref SEU_PROJECT_REF
+npx supabase secrets set --project-ref SEU_PROJECT_REF --env-file supabase/secrets.env
+npx supabase functions deploy --project-ref SEU_PROJECT_REF
 ```
+
+Uma function só (ex.: depois de editar o webhook):
+
+```bash
+npx supabase functions deploy whatsapp-cloud-webhook --project-ref SEU_PROJECT_REF
+```
+
+O script `scripts/standalone/deploy-instance.sh` (ver [INSTALL.md](./INSTALL.md)) já roda o deploy de todas. Lista real: `ls supabase/functions`.
 
 ### 4. Frontend
 
@@ -82,6 +94,60 @@ npm run dev
 Abra o app, faça login e configure a organização, um canal WhatsApp e um pipeline.
 
 Guia completo e honesto (bootstrap de org, secrets, crons): **[INSTALL.md](./INSTALL.md)**.
+
+---
+
+## WhatsApp oficial: SaaS EcoUp ≠ instância Community
+
+O **código** do canal WhatsApp Cloud API no Community é o mesmo motor do produto EcoUp. A **configuração Meta e o webhook não vêm plugados** no app da EcoUp — cada deploy (seu notebook, VPS do aluno, white-label) precisa do **próprio** pacote de credenciais.
+
+Se você copiar env/secrets do SaaS de produção para uma instância Community, o fluxo pode apontar para o app Meta errado, misturar WABA/números ou quebrar assinatura de webhook.
+
+### O que é igual (código)
+
+- Edge Functions `whatsapp-cloud-*` (webhook, send, oauth, templates, media…)
+- UI: **Embedded Signup** + conexão **manual**
+- Canais paralelos: UazAPI (não-oficial) e Gupshup (não misture secrets)
+
+### O que é por instância (config)
+
+| Camada | Onde | Exemplo |
+|--------|------|---------|
+| Projeto Supabase | Dashboard Supabase | `YOUR_PROJECT_REF` |
+| URL do webhook Meta | Meta → WhatsApp → Configuration | `https://YOUR_PROJECT_REF.supabase.co/functions/v1/whatsapp-cloud-webhook` |
+| App Meta | [developers.facebook.com](https://developers.facebook.com/apps) | App ID + App Secret **desta** instalação (ou app de turma controlado por você) |
+| Secrets backend | `supabase secrets set` | ver `supabase/secrets.example` (seção Meta) |
+| Frontend Vite | `.env` | `VITE_META_WA_APP_ID`, `VITE_META_WHATSAPP_CONFIG_ID` |
+| CORS / URL pública | secrets `CORS_ALLOWED_ORIGINS`, `APP_URL` | domínio **deste** frontend |
+
+### Dois caminhos no app
+
+1. **Embedded Signup** (“Conectar com Facebook”)  
+   - Frontend: `VITE_META_WA_APP_ID` + `VITE_META_WHATSAPP_CONFIG_ID` (nome exato — **não** `VITE_META_WA_CONFIG_ID`)  
+   - Backend: `META_APP_ID`, `META_APP_SECRET`, `META_WHATSAPP_GLOBAL_VERIFY_TOKEN`, `META_OAUTH_REDIRECT_URI`  
+   - Sem os VITE_*, o botão fica desabilitado; o fluxo manual continua.
+
+2. **Manual** (Phone Number ID + token + WABA)  
+   - Não depende do Embedded Signup  
+   - Ainda exige secrets Meta no backend + webhook no painel apontando para **esta** instância
+
+### Checklist (instância nova com WhatsApp oficial)
+
+1. Criar (ou reutilizar com cuidado) um **app Meta** com produto WhatsApp  
+2. Configurar webhook → URL do **Supabase desta instância** + o mesmo `META_WHATSAPP_GLOBAL_VERIFY_TOKEN`  
+3. `supabase secrets set` com a seção Meta de `supabase/secrets.example`  
+4. Setar `CORS_ALLOWED_ORIGINS` e `APP_URL` para o frontend desta instância  
+5. Preencher `.env` do frontend (`VITE_SUPABASE_*` + opcional `VITE_META_WA_*`)  
+6. Deploy das Edge Functions (`supabase functions deploy`)  
+7. Em **Canais**, conectar via Embedded Signup **ou** manual  
+8. **Não** reutilizar `META_APP_SECRET` / verify token / webhook do SaaS EcoUp em ambientes de aluno sem intenção explícita  
+
+Guia detalhado do app Meta: [`docs/setup/META_APP_SETUP_GUIDE.md`](./docs/setup/META_APP_SETUP_GUIDE.md).  
+Secrets e install completo: [`INSTALL.md`](./INSTALL.md) + [`supabase/secrets.example`](./supabase/secrets.example).
+
+### UazAPI (não-oficial)
+
+Caminho separado (QR / servidor UazAPI). Secrets: `UAZAPI_*` em `secrets.example`. Não usa App Meta nem `whatsapp-cloud-webhook`.
 
 ---
 
