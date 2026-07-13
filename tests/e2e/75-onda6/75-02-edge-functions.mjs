@@ -6,9 +6,10 @@ import { createClient } from '@supabase/supabase-js';
 const URL = 'https://YOUR_PROJECT_REF.supabase.co';
 const ANON = process.env.ANON_KEY;
 const SR = process.env.SR_KEY;
-const ORG = 'de03a6c8-be84-49da-808e-e7e03e70e6f9';
-const EMAIL = 'e2e@example.com';
-const PASS = '***REDACTED***';
+const ORG = process.env.E2E_ORG_ID || '';
+const EMAIL = process.env.E2E_EMAIL || 'e2e@example.com';
+const PASS = process.env.E2E_PASSWORD;
+if (!PASS) { console.error('Set E2E_PASSWORD'); process.exit(1); }
 const TAG = '[E2E-75-02]';
 const BUCKET = 'knowledge-base-files';
 

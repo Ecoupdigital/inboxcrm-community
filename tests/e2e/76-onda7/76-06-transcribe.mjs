@@ -1,10 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 const URL='https://YOUR_PROJECT_REF.supabase.co';
 const ANON=process.env.ANON_KEY, SR=process.env.SR_KEY;
-const ORG='de03a6c8-be84-49da-808e-e7e03e70e6f9';
+const ORG=process.env.E2E_ORG_ID||'';
 const sr=createClient(URL,SR,{auth:{persistSession:false}});
 const uc=createClient(URL,ANON,{auth:{persistSession:false}});
-const {data:auth}=await uc.auth.signInWithPassword({email:'e2e@example.com',password:'***REDACTED***'});
+const {data:auth}=await uc.auth.signInWithPassword({email:'e2e@example.com',password: process.env.E2E_PASSWORD || ''});
 const jwt=auth.session.access_token;
 const inv=(b)=>fetch(`${URL}/functions/v1/transcribe-audio`,{method:'POST',headers:{Authorization:`Bearer ${jwt}`,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 let pass=true; const ck=(n,ok,e='')=>{console.log(`${ok?'PASS':'FAIL'} ${n}${e?' :: '+e:''}`);if(!ok)pass=false;};

@@ -538,7 +538,7 @@ test.describe('66-06 hardened: suite endurecida com storageState real', () => {
     const loginResp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
       method: 'POST',
       headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'e2e-diana@ecoupdigital.com.br', password: (() => { const p = process.env.E2E_PASSWORD; if (!p) throw new Error('E2E_PASSWORD ausente: carregue tests/.env.test (set -a; source tests/.env.test; set +a)'); return p; })() }),
+      body: JSON.stringify({ email: 'e2e-diana@example.com', password: (() => { const p = process.env.E2E_PASSWORD; if (!p) throw new Error('E2E_PASSWORD ausente: carregue tests/.env.test (set -a; source tests/.env.test; set +a)'); return p; })() }),
     });
     const loginBody = await loginResp.json();
     const dianaJwt = loginBody.access_token;
