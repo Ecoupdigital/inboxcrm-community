@@ -8,6 +8,16 @@ Este repositório é a edição **Community** do motor InboxCRM (base do produto
 
 ---
 
+
+## Para alunos: instalar com ajuda de IA
+
+1. Abra o Claude Code (ou outra IA de código).  
+2. Use o prompt pronto: **[docs/getting-started/PROMPT-PARA-IA.md](./docs/getting-started/PROMPT-PARA-IA.md)**  
+3. Cole também o link deste repo: `https://github.com/Ecoupdigital/inboxcrm-community`  
+
+A IA recebe o roteiro completo (Supabase, secrets, Edge Functions, frontend, bootstrap, WhatsApp com os cuidados SaaS ≠ sua instância).
+
+
 ## O que vem na caixa
 
 | Módulo | O que faz |

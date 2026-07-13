@@ -1,5 +1,19 @@
 # Getting started — alunos
 
+## Atalho: deixar a IA te guiar
+
+Cole no Claude Code / Cursor / outra IA o arquivo:
+
+**[PROMPT-PARA-IA.md](./PROMPT-PARA-IA.md)**
+
++ o link do repo: https://github.com/Ecoupdigital/inboxcrm-community  
+
+A IA segue o roteiro completo de instalação.
+
+---
+
+# Getting started — alunos
+
 Roteiro mínimo para ter o InboxCRM Community rodando e entender o sistema.
 
 ## 1. Contas e ferramentas
